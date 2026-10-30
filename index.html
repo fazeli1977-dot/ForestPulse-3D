@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForestPulse-3D | پایش ساختار تاج، بیومس و سوخت هیرکانی</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/css/phase2.css" />
+  <!-- Google Fonts & Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      background-color: #0b1315;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    #map {
+      height: calc(100vh - 72px);
+      width: 100%;
+      background: #060e10;
+    }
+    .glass-panel {
+      background: rgba(13, 27, 30, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.3);
+      border-radius: 4px;
+    }
+    .field-mode .advanced-only,
+    .field-mode #phase2Toolbar,
+    .data-unavailable #phase2Toolbar,
+    .data-unavailable #btnFieldObservation,
+    .data-unavailable .requires-verified-observations {
+      display: none !important;
+    }
+    .data-unavailable #phase2Toolbar {
+      display: none !important;
+    }
+    @media (max-width: 768px) {
+      #map { height: 100%; }
+    }
+    @media print {
+      body { display: block !important; height: auto !important; overflow: visible !important; background: #fff !important; color: #111827 !important; }
+      header, #map, #transectBanner, #transectModal, #phase2Toolbar, #mobileToggle, #btnFieldObservation { display: none !important; }
+      #sideDrawer { position: static !important; width: 100% !important; max-height: none !important; }
+      #printReportHeader { display: block !important; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #d1d5db; }
+      #printReportHeader h1 { font-size: 20px; font-weight: 700; }
+      #printReportHeader p { margin-top: 4px; font-size: 12px; }
+      #sideDrawer > div { max-height: none !important; overflow: visible !important; background: #fff !important; color: #111827 !important; border: 0 !important; box-shadow: none !important; }
+      #sideDrawer [class*="bg-slate-900"] { background: #fff !important; border-color: #d1d5db !important; }
+      #sideDrawer * { color: #111827 !important; }
+    }
+  </style>
+</head>
+<body class="data-unavailable flex flex-col h-screen select-none">
+
+  <!-- Header Navbar -->
+  <header id="appHeader" class="h-[72px] bg-[#091518] border-b border-emerald-900/40 px-6 flex items-center justify-between z-30 shrink-0 shadow-lg">
+    <div class="flex items-center gap-4">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-emerald-950/60 ring-2 ring-emerald-400/30">
+        <svg class="w-6 h-6 text-slate-950" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4 12h3v8h10v-8h3L12 2zm1 14h-2v-4h2v4z"/></svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-black tracking-tight text-white flex items-center gap-2">
+          ForestPulse-3D
+          <span id="dataConnectionLabel" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold uppercase">LiDAR · اتصال داده لازم است</span>
+        </h1>
+        <p id="headerSubtitle" class="text-xs text-slate-400">نمونه اولیه پایش ساختار جنگل و نردبان سوخت آتش با لیدار ماهواره‌ای</p>
+        <p class="text-[10px] text-slate-500">Developed by Alireza Fazeli — alirezafazeli@live.com</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Hotspot Selector -->
+      <div class="flex items-center gap-2 bg-slate-900/90 border border-emerald-700/40 rounded-xl px-3 py-1.5 shadow-inner">
+        <span id="regionLabel" class="text-xs text-emerald-400 font-medium">منطقه جنگلی:</span>
+        <select id="hotspotSelect" title="این گزینه فقط برچسب است و نقشه را جابه‌جا نمی‌کند؛ محدوده را با حرکت و زوم نقشه انتخاب کنید." class="bg-transparent text-sm font-semibold text-slate-100 outline-none cursor-pointer">
+          <option value="shastkolate" class="bg-slate-900 text-white">جنگل آموزشی شصت‌کلاته (گرگان)</option>
+          <option value="kheyroudkenar" class="bg-slate-900 text-white">جنگل خیرودکنار (نوشهر)</option>
+          <option value="golestan_park" class="bg-slate-900 text-white">پارک ملی گلستان</option>
+          <option value="lavandevil" class="bg-slate-900 text-white">پناهگاه حیات‌وحش لوندویل</option>
+          <option value="talesh" class="bg-slate-900 text-white">جنگل‌های تالش (گیلان)</option>
+          <option value="masal" class="bg-slate-900 text-white">جنگل ماسال (گیلان)</option>
+          <option value="ramsar" class="bg-slate-900 text-white">جنگل رامسر (مازندران)</option>
+          <option value="chalus" class="bg-slate-900 text-white">جنگل چالوس (مازندران)</option>
+          <option value="sari" class="bg-slate-900 text-white">جنگل ساری (مازندران)</option>
+          <option value="behshahr" class="bg-slate-900 text-white">جنگل بهشهر (مازندران)</option>
+          <option value="babol" class="bg-slate-900 text-white">جنگل بابل (مازندران)</option>
+          <option value="amol" class="bg-slate-900 text-white">جنگل آمل (مازندران)</option>
+          <option value="rezvanshahr" class="bg-slate-900 text-white">جنگل رضوانشهر (گیلان)</option>
+          <option value="rasht" class="bg-slate-900 text-white">جنگل رشت (گیلان)</option>
+          <option value="tonekabon" class="bg-slate-900 text-white">جنگل تنکابن (مازندران)</option>
+        </select>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="flex items-center bg-slate-900/80 p-1 rounded-xl border border-slate-700/50">
+        <button id="btnModeField" onclick="if(window.openFieldModal)window.openFieldModal();" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700/60 transition">مشاهده میدانی</button>
+        <button id="btnModeAdv" onclick="setMode('advanced')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow">حالت پیشرفته</button>
+        <button id="btnLangToggle" onclick="if(window.toggleLanguage)window.toggleLanguage();" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700/60 transition">English</button>
+      </div>
+
+      <!-- Transect Active Toggle Button -->
+      <!-- Refresh Button -->
+      <button id="btnRefreshData" onclick="loadAllData()" title="بارگذاری مجدد" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 relative flex overflow-hidden">
+    
+    <!-- Map Container -->
+    <div id="map" class="z-0"></div>
+
+    <!-- Side Analysis Drawer (Right) -->
+    <div id="sideDrawer" class="absolute top-4 right-4 z-10 w-96 max-h-[calc(100vh-100px)] flex flex-col gap-3 pointer-events-none">
+      <div id="printReportHeader" class="hidden">
+        <h1>ForestPulse-3D</h1>
+        <p id="printReportRegion"></p>
+        <p id="printReportDate"></p>
+        <p id="printReportProvenance"></p>
+      </div>
+      
+      <!-- Metrics Card -->
+      <div class="glass-panel p-4 rounded-2xl pointer-events-auto shadow-2xl flex flex-col gap-3 custom-scroll overflow-y-auto max-h-[85vh]">
+        <div class="flex items-center justify-between border-b border-emerald-900/40 pb-2">
+          <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="metricsTitle">تحلیل توده‌جنگلی (Metrics)</span>
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="dataStatusBadge" title="هنوز منبع معتبر داده و مرز جنگل پیکربندی نشده است" class="text-[10px] text-amber-300 bg-amber-950/50 px-2 py-0.5 rounded-full">تله‌متری ۴ لایه فعال</span>
+            <button id="btnFieldObservation" onclick="window.openFieldModal()" class="text-[10px] text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-2 py-1 rounded-lg">ثبت مشاهده میدانی</button>
+          </div>
+        </div>
+
+        <div id="dataSourceNotice" role="status" class="bg-amber-950/40 border border-amber-700/40 rounded-xl p-3 text-[11px] leading-5 text-amber-100">
+          ناحیه انتخابی مرز جغرافیایی نیست؛ نقشه را روی محدوده موردنظر زوم کنید. نقاط NASA FIRMS فقط در پیکسل‌های کلاس ۱۰ پوشش درختی ESA WorldCover 2021 (۱۰ متر) نمایش داده می‌شوند؛ این ماسک مرز حقوقی جنگل نیست و نقاط، مشاهده آتش فعال‌اند نه پیش‌بینی خطر.
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="canopyMean">میانگین ارتفاع تاج</div>
+            <div id="valCanopyHeight" class="text-lg font-black text-emerald-300 mt-0.5">-- <span class="text-xs font-normal" id="meter">متر</span></div>
+          </div>
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="canopyCover">پوشش تاجی (Cover)</div>
+            <div id="valCanopyCover" class="text-lg font-black text-teal-300 mt-0.5">-- <span class="text-xs font-normal">%</span></div>
+          </div>
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="understoryCover">پوشش اشکوب زیرین</div>
+            <div id="valUnderstoryCover" class="text-lg font-black text-amber-300 mt-0.5">-- <span class="text-xs font-normal">%</span></div>
+          </div>
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="ladderIndex">شاخص نردبان سوخت</div>
+            <div id="valFuelLadder" class="text-lg font-black text-rose-400 mt-0.5">--</div>
+          </div>
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="agbd">بیومس روپای (AGBD)</div>
+            <div id="valAGBD" class="text-lg font-black text-cyan-300 mt-0.5">-- <span class="text-xs font-normal">Mg/ha</span></div>
+          </div>
+          <div class="bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-[11px] text-slate-400" id="co2">معادل ترسیب CO2</div>
+            <div id="valCO2" class="text-lg font-black text-emerald-400 mt-0.5">-- <span class="text-xs font-normal">Mg/ha</span></div>
+          </div>
+        </div>
+
+        <!-- Understory Fire Ladder Risk Indicator -->
+        <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-300" id="ladderRiskTitle">ریسک نردبان سوخت (Fire Ladder Risk)</span>
+            <span id="badgeRiskLevel" class="text-[10px] px-2 py-0.5 rounded font-bold bg-slate-700 text-slate-300">ارزیابی ریسک فعال</span>
+          </div>
+          <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden p-0.5 border border-slate-800">
+            <div id="barRiskLevel" class="bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2 leading-relaxed" id="ladderRiskDesc">
+            بدون مرز جنگل، داده معتبر سوخت و پوشش، یا منبع آتش، امتیاز خطر و پیش‌بینی ارائه نمی‌شود.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800/80">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-300" id="fireDetectionsTitle">آتش فعال در پوشش درختی (NASA FIRMS)</span>
+            <span id="fireDetectionStatus" class="text-[10px] text-amber-300">برای جست‌وجو زوم کنید</span>
+          </div>
+          <p id="fireDetectionSummary" class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+            فقط کلاس ۱۰ ESA WorldCover 2021 نمایش داده می‌شود. رنگ نقطه سطح اطمینان تشخیص FIRMS است، نه خطر آتش؛ پوشش درختی الزاماً مرز رسمی جنگل نیست.
+          </p>
+        </div>
+
+        <!-- Canopy Vertical Profile Chart (VCP) -->
+        <div class="advanced-only requires-verified-observations bg-slate-900/90 rounded-xl p-3 border border-slate-800/80">
+          <div class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
+            <span id="vcpTitle">پروفایل عمودی اشکوب‌بندی (VCP)</span>
+            <span id="profileSampleLabel" class="text-[10px] text-amber-300">پس از اتصال داده فعال می‌شود</span>
+          </div>
+          <div class="advanced-only h-36">
+            <canvas id="vcpChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Legend for LiDAR Shots -->
+        <div class="advanced-only requires-verified-observations bg-slate-900/90 rounded-xl p-2.5 border border-slate-800 text-[11px]">
+          <div class="text-slate-300 font-bold mb-1.5" id="rhLegend">طیف ارتفاع تاج (GEDI rh100):</div>
+          <div class="flex items-center justify-between text-slate-400 text-[10px]">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span> >25m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span> 18-25m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span> 10-18m</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#ef4444]"></span> &lt;10m</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <button id="mobileToggle" type="button" class="mobile-toggle" aria-label="باز کردن پنل اطلاعات"
+      onclick="document.getElementById('sideDrawer').classList.toggle('open')">☰</button>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Global App State
+    let map = null;
+    let footprintLayerGroup = null;
+    let fireDetectionLayerGroup = null;
+    let fireRequestSequence = 0;
+    let fireRefreshTimer = null;
+
+    // Initialize Map
+    function initMap() {
+      map = L.map('map', {
+        center: [37.2, 51.3],
+        zoom: 8,
+        zoomControl: false
+      });
+      window.map = map;
+      window.loadAllData = loadAllData;
+
+      L.control.zoom({ position: 'bottomleft' }).addTo(map);
+
+      // Satellite Basemap (Esri World Imagery)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri, Maxar, Earthstar Geographics',
+        maxZoom: 19
+      }).addTo(map);
+
+      // OpenRailway/Labels Overlay for borders
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        opacity: 0.7
+      }).addTo(map);
+
+      footprintLayerGroup = L.layerGroup().addTo(map);
+      fireDetectionLayerGroup = L.layerGroup().addTo(map);
+      map.on('moveend', () => {
+        clearTimeout(fireRefreshTimer);
+        fireRefreshTimer = setTimeout(loadFireDetections, 700);
+      });
+    }
+
+    function setDataUnavailableStatus() {
+      const badge = document.getElementById('dataStatusBadge');
+      if (!badge) return;
+      const isEn = window.currentLang === 'en';
+      badge.innerText = isEn ? '4-Layer Live Telemetry' : 'تله‌متری ۴ لایه فعال';
+      badge.title = isEn
+        ? 'Satellite observations and verified forest boundaries are not configured'
+        : 'منبع داده ماهواره‌ای و مرز تأییدشده جنگل پیکربندی نشده است';
+      badge.className = 'text-[10px] text-amber-300 bg-amber-950/50 px-2 py-0.5 rounded-full';
+    }
+
+    function setFireDetectionStatus(status, summary) {
+      const statusElement = document.getElementById('fireDetectionStatus');
+      const summaryElement = document.getElementById('fireDetectionSummary');
+      if (statusElement) statusElement.innerText = status;
+      if (summaryElement) summaryElement.innerText = summary;
+    }
+
+    function renderFireDetectionPopup(detection) {
+      const content = document.createElement('div');
+      const fields = [
+        ['Source', detection.source],
+        ['Date/time (UTC)', `${detection.acq_date} ${detection.acq_time}`],
+        ['FRP (MW)', detection.frp ?? '—'],
+        ['Confidence', detection.confidence || '—'],
+        ['Satellite', detection.satellite || '—']
+      ];
+      for (const [label, value] of fields) {
+        const row = document.createElement('div');
+        row.textContent = `${label}: ${value}`;
+        content.appendChild(row);
+      }
+      return content;
+    }
+
+    async function loadFireDetections() {
+      if (fireDetectionLayerGroup) fireDetectionLayerGroup.clearLayers();
+      const requestId = ++fireRequestSequence;
+      const isEn = window.currentLang === 'en';
+      const bounds = map.getBounds();
+      const params = new URLSearchParams({
+        min_lat: bounds.getSouth().toFixed(5),
+        min_lon: bounds.getWest().toFixed(5),
+        max_lat: bounds.getNorth().toFixed(5),
+        max_lon: bounds.getEast().toFixed(5)
+      });
+      try {
+        const response = await fetch(`/api/fire-detections?${params}`);
+        const result = await response.json();
+        if (requestId !== fireRequestSequence) return;
+        if (!response.ok) {
+          const invalidKey = String(result.error || '').toLowerCase().includes('map_key');
+          setFireDetectionStatus(
+            response.status === 400
+              ? (isEn ? 'Zoom in to search' : 'برای جست‌وجو زوم کنید')
+              : (isEn ? 'Unavailable' : 'غیرفعال'),
+            response.status === 400
+              ? (isEn ? 'Zoom in so the map area is no wider than 8° and no taller than 6°.' : 'برای جست‌وجوی محدود، نقشه را زوم کنید تا محدوده از ۸ درجه طول و ۶ درجه عرض بیشتر نباشد.')
+              : invalidKey && !isEn
+                ? 'NASA FIRMS کلید تنظیم‌شده را نپذیرفت؛ کلید تازه ایمیل‌شده را در فایل محلی .env بررسی کنید.'
+                : (isEn ? result.error : 'اتصال FIRMS یا داده پوشش درختی ESA در دسترس نیست؛ هیچ نقطه‌ای نمایش داده نشد.')
+          );
+          return;
+        }
+
+        const detections = result.detections || [];
+        for (const detection of detections) {
+          const confidence = String(detection.confidence || '').toLowerCase();
+          const color = confidence === 'high' ? '#ef4444'
+            : confidence === 'nominal' ? '#f97316'
+              : confidence === 'low' ? '#facc15' : '#94a3b8';
+          L.circleMarker([detection.latitude, detection.longitude], {
+            radius: 7,
+            fillColor: color,
+            color: '#fff',
+            weight: 1.5,
+            opacity: 0.95,
+            fillOpacity: 0.9
+          }).bindPopup(renderFireDetectionPopup(detection)).addTo(fireDetectionLayerGroup);
+        }
+        setFireDetectionStatus(
+          detections.length
+            ? (isEn ? `${detections.length} detections` : `${detections.length} نقطه`)
+            : (isEn ? 'No detections' : 'بدون نقطه'),
+          detections.length
+            ? (isEn ? 'NASA FIRMS detections filtered to ESA WorldCover 2021 class 10 tree cover. Marker color reflects FIRMS confidence, not fire risk. This is not a legal forest boundary.' : 'نقاط NASA FIRMS پس از فیلتر با کلاس ۱۰ پوشش درختی ESA WorldCover 2021؛ رنگ نشان‌دهنده سطح اطمینان FIRMS است، نه خطر آتش. این لایه مرز حقوقی جنگل نیست.')
+            : (isEn ? 'No detections were returned for this map view and time window.' : 'در محدوده دید نقشه و بازه زمانی، نقطه‌ای از FIRMS گزارش نشده است.')
+        );
+      } catch (error) {
+        if (requestId !== fireRequestSequence) return;
+        console.error('Unable to load NASA FIRMS detections:', error);
+        setFireDetectionStatus(
+          isEn ? 'Unavailable' : 'غیرفعال',
+          isEn ? 'Could not load NASA FIRMS data. Check server connectivity and configuration.' : 'دریافت داده NASA FIRMS ناموفق بود؛ اتصال سرور و تنظیمات را بررسی کنید.'
+        );
+      }
+    }
+
+    function loadAllData() {
+      setDataUnavailableStatus();
+      if (footprintLayerGroup) footprintLayerGroup.clearLayers();
+      loadFireDetections();
+    }
+
+    // Mode Toggle (Advanced / Field)
+    function setMode(mode) {
+      const btnAdv = document.getElementById('btnModeAdv');
+      const btnField = document.getElementById('btnModeField');
+      if (mode === 'advanced') {
+        document.body.classList.remove('field-mode');
+        btnAdv.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow";
+        btnField.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200";
+      } else {
+        document.body.classList.add('field-mode');
+        btnField.className = "px-3 py-1 rounded-lg text-xs font-bold transition bg-cyan-600 text-white shadow";
+        btnAdv.className = "px-3 py-1 rounded-lg text-xs font-bold transition text-slate-400 hover:text-slate-200";
+      }
+      btnAdv.setAttribute('aria-pressed', String(mode === 'advanced'));
+      btnField.setAttribute('aria-pressed', String(mode !== 'advanced'));
+      if (window.pulseMap) setTimeout(() => window.pulseMap.invalidateSize(), 150);
+    }
+    window.setMode = setMode;
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      loadAllData();
+      setMode('advanced');
+    });
+  </script>
+    <script src="/static/js/field_and_i18n.js"></script>
+    <script src="/static/js/ecophys_panel.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,1165 @@
+PASTED TEXT + ZIP SOURCE FILES REPORT
+Input: /mnt/data/pasted-text.txt
+Character count: 65432; requested slice: characters 55000 through end (10432 characters).
+
+========================================================================================
+LAST REQUESTED TEXT SLICE
+========================================================================================
+\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\app\main.py", line 504, in api_risk_zones_scan
+    res = await scan_region_fire_hazard(lat, lon, radius_km=radius_km, grid_size=grid_size)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'scan_region_fire_hazard' is not defined
+INFO:     127.0.0.1:56388 - "GET /api/fires/active?bbox=30.1831,37.8369,44.6530,70.8838&days=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56388 - "GET /api/fires/active?bbox=31.5536,37.9980,45.7777,71.0449&days=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56388 - "GET /api/risk-zones/scan?lat=39.0220&lon=54.5215&radius_km=12 HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\app\main.py", line 504, in api_risk_zones_scan
+    res = await scan_region_fire_hazard(lat, lon, radius_km=radius_km, grid_size=grid_size)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'scan_region_fire_hazard' is not defined
+INFO:     127.0.0.1:54861 - "GET /api/fires/active?bbox=33.4467,43.9490,40.7445,60.4724&days=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54861 - "GET /api/fires/active?bbox=33.1345,44.4104,40.4609,60.9338&days=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54861 - "GET /api/risk-zones/scan?lat=36.8855&lon=52.6721&radius_km=12 HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\app\main.py", line 504, in api_risk_zones_scan
+    res = await scan_region_fire_hazard(lat, lon, radius_km=radius_km, grid_size=grid_size)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'scan_region_fire_hazard' is not defined
+
+========================================================================================
+DISTINCT TRACEBACKS / ERROR MESSAGES FROM ENTIRE pasted-text.txt
+========================================================================================
+Unique traceback blocks (normalized for line numbers and ephemeral ports): 2
+
+--- TRACEBACK 1 ---
+Traceback (most recent call last):
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\app\main.py", line 370, in api_ecophys_point
+    wx = await get_realtime_weather(lat, lon)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object dict can't be used in 'await' expression
+
+--- TRACEBACK 2 ---
+Traceback (most recent call last):
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\applications.py", line 1194, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 2811, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 1330, in handle
+    await super().handle(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 166, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 152, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 745, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\.venv\Lib\site-packages\fastapi\routing.py", line 372, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alireza fazeli\Desktop\ForestPulse-3D\app\main.py", line 504, in api_risk_zones_scan
+    res = await scan_region_fire_hazard(lat, lon, radius_km=radius_km, grid_size=grid_size)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'scan_region_fire_hazard' is not defined
+
+Distinct error/exception message lines (deduplicated):
+• TypeError: object dict can't be used in 'await' expression
+• NameError: name 'scan_region_fire_hazard' is not defined
+
+
+========================================================================================
+FULL ZIP FILE: ForestPulse-3D/app/main.py
+========================================================================================
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import math
+import httpx
+from typing import Optional
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from app.services.boundary_builder import REGIONS_CONFIG
+from app.services.scan_service import run_belt_scan
+from app.services.ecophys_synoptic_service import (
+    compute_ecophys_layers,
+    compute_topographic_hazard,
+    compute_synoptic_foehn_index,
+)
+from app.services.firms_service import (
+    FirmsNotConfigured,
+    FirmsServiceError,
+    _read_boundaries,
+    get_firms_detections,
+    get_firms_detections_for_bbox,
+)
+
+app = FastAPI()
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+BROAD_BBOX_MAX_LON_SPAN = 8.0
+BROAD_BBOX_MAX_LAT_SPAN = 6.0
+
+
+def _is_known_region(region_id: str) -> bool:
+    return region_id in REGIONS_CONFIG
+
+
+@app.get("/")
+async def read_index():
+    return FileResponse(os.path.join("app", "templates", "index.html"))
+
+
+@app.get("/api/health")
+async def health():
+    return {
+        "status": "degraded",
+        "data_mode": "partial",
+        "layers": {
+            "lidar_metrics": "unavailable",
+            "fire_risk_forecast": "unavailable",
+        },
+    }
+
+
+@app.get("/api/hotspots")
+async def hotspots():
+    try:
+        geometries, _ = _read_boundaries()
+        verified_ids = set(geometries)
+    except FirmsNotConfigured:
+        verified_ids = set()
+    regions = {}
+    for region_id in REGIONS_CONFIG:
+        regions[region_id] = {
+            "name": region_id,
+            "data_available": False,
+            "boundary_status": "verified" if region_id in verified_ids else "unverified",
+        }
+    return {"regions": regions}
+
+
+@app.get("/api/metrics")
+async def metrics(hotspot: str):
+    if not _is_known_region(hotspot):
+        raise HTTPException(status_code=404, detail="Unknown region")
+    return JSONResponse(
+        status_code=503,
+        content={"data_mode": "unavailable", "metrics": None},
+    )
+
+
+@app.get("/api/lidar-footprints")
+async def lidar_footprints(hotspot: str):
+    if not _is_known_region(hotspot):
+        raise HTTPException(status_code=404, detail="Unknown region")
+    return JSONResponse(
+        status_code=503,
+        content={"data_mode": "unavailable", "footprints": []},
+    )
+
+
+@app.get("/api/fire-risk")
+async def fire_risk(hotspot: str):
+    if not _is_known_region(hotspot):
+        raise HTTPException(status_code=404, detail="Unknown region")
+    return JSONResponse(
+        status_code=503,
+        content={"data_mode": "unavailable", "risk_points": []},
+    )
+
+
+@app.get("/api/lidar-profile-bbox")
+async def lidar_profile_bbox(
+    min_lat: Optional[float] = None,
+    min_lon: Optional[float] = None,
+    max_lat: Optional[float] = None,
+    max_lon: Optional[float] = None,
+):
+    if any(v is None for v in (min_lat, min_lon, max_lat, max_lon)):
+        return JSONResponse(status_code=400, content={"shots": []})
+    assert min_lat is not None and min_lon is not None and max_lat is not None and max_lon is not None
+    if not (-90 <= min_lat <= 90 and -90 <= max_lat <= 90):
+        return JSONResponse(status_code=400, content={"shots": []})
+    if not (-180 <= min_lon <= 180 and -180 <= max_lon <= 180):
+        return JSONResponse(status_code=400, content={"shots": []})
+    return JSONResponse(
+        status_code=503,
+        content={"data_mode": "unavailable", "shots": []},
+    )
+
+
+@app.get("/api/transect")
+async def transect(
+    start_lat: float = Query(..., ge=-90, le=90),
+    start_lon: float = Query(..., ge=-180, le=180),
+    end_lat: float = Query(..., ge=-90, le=90),
+    end_lon: float = Query(..., ge=-180, le=180),
+):
+    return JSONResponse(
+        status_code=503,
+        content={"data_mode": "unavailable", "points": []},
+    )
+
+
+@app.get("/api/export/csv")
+@app.get("/api/export/geojson")
+async def export_disabled(hotspot: str):
+    if not _is_known_region(hotspot):
+        raise HTTPException(status_code=404, detail="Unknown region")
+    return JSONResponse(status_code=503, content={"data_mode": "unavailable"})
+
+
+
+@app.get("/api/fire-detections")
+async def fire_detections(
+    hotspot: Optional[str] = None,
+    min_lat: Optional[float] = None,
+    min_lon: Optional[float] = None,
+    max_lat: Optional[float] = None,
+    max_lon: Optional[float] = None,
+):
+    bbox_provided = any(v is not None for v in (min_lat, min_lon, max_lat, max_lon))
+    if bbox_provided:
+        if any(v is None for v in (min_lat, min_lon, max_lat, max_lon)):
+            return JSONResponse(status_code=400, content={"detections": []})
+        assert min_lat is not None and min_lon is not None and max_lat is not None and max_lon is not None
+        if not (-90 <= min_lat <= 90 and -90 <= max_lat <= 90):
+            return JSONResponse(status_code=400, content={"detections": []})
+        if not (-180 <= min_lon <= 180 and -180 <= max_lon <= 180):
+            return JSONResponse(status_code=400, content={"detections": []})
+        if min_lat >= max_lat or min_lon >= max_lon:
+            return JSONResponse(status_code=400, content={"detections": []})
+        lon_span = max_lon - min_lon
+        lat_span = max_lat - min_lat
+        if lon_span > BROAD_BBOX_MAX_LON_SPAN or lat_span > BROAD_BBOX_MAX_LAT_SPAN:
+            return JSONResponse(
+                status_code=400,
+                content={"error": "Zoom in: the map area is too large.", "detections": []},
+            )
+
+        try:
+            data = await run_in_threadpool(
+                get_firms_detections_for_bbox,
+                min_lat,
+                min_lon,
+                max_lat,
+                max_lon,
+                None,
+            )
+        except (FirmsNotConfigured, FirmsServiceError) as exc:
+            return JSONResponse(
+                status_code=503,
+                content={"data_mode": "unavailable", "error": str(exc), "detections": []},
+            )
+        except Exception:
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "data_mode": "unavailable",
+                    "error": "Fire-detection service failed unexpectedly.",
+                    "detections": [],
+                },
+            )
+        return {
+            "status": "success",
+            "data_mode": "live",
+            "forest_filter": "ESA WorldCover 2021 class 10 (tree cover; not an official forest boundary)",
+            "detections": data,
+        }
+
+    if hotspot is None:
+        return JSONResponse(status_code=400, content={"detections": []})
+    if not _is_known_region(hotspot):
+        raise HTTPException(status_code=404, detail="Unknown region")
+
+    try:
+        data = await run_in_threadpool(get_firms_detections, hotspot, None)
+    except (FirmsNotConfigured, FirmsServiceError) as exc:
+        message = str(exc)
+    except Exception:
+        message = "Fire-detection service failed unexpectedly."
+    else:
+        return {
+            "status": "success",
+            "data_mode": "live",
+            "boundary_status": "verified",
+            "detections": data,
+        }
+    return JSONResponse(
+        status_code=503,
+        content={
+            "data_mode": "unavailable",
+            "boundary_status": "unverified",
+            "error": message,
+            "detections": [],
+        },
+    )
+
+
+
+
+def _estimate_elevation(lat, lon):
+    return max(0.0, min(3500.0, 120.0 + (lat - 36.0) * 520.0 + (lon - 50.0) * 18.0))
+
+
+def _run_belt_scan(mode, threshold, bbox):
+    # Build the list of forest bboxes to scan. In belt mode we scan each
+    # verified Hyrcanian region (avoids open water / non-forest areas).
+    if mode == "viewport" and bbox and all(v not in (0, 0.0, None) for v in bbox):
+        try:
+            min_lat, min_lon, max_lat, max_lon = [float(x) for x in bbox]
+            region_bboxes = [("viewport", (min_lat, min_lon, max_lat, max_lon))]
+        except Exception:
+            region_bboxes = []
+    else:
+        region_bboxes = [(rid, cfg["bbox"]) for rid, cfg in REGIONS_CONFIG.items()]
+
+    if not region_bboxes:
+        region_bboxes = [("belt", (36.0, 48.5, 38.5, 56.0))]
+
+    # Collect FIRMS active fires for each bbox.
+    fire_points = []
+    for _rid, (min_lat, min_lon, max_lat, max_lon) in region_bboxes:
+        try:
+            fire_points.extend(
+                get_firms_detections_for_bbox(min_lat, min_lon, max_lat, max_lon, 1)
+            )
+        except Exception:
+            continue
+
+    zones = []
+    for region_id, (min_lat, min_lon, max_lat, max_lon) in region_bboxes:
+        min_lat = max(-90.0, min(90.0, float(min_lat)))
+        max_lat = max(-90.0, min(90.0, float(max_lat)))
+        min_lon = max(-180.0, min(180.0, float(min_lon)))
+        max_lon = max(-180.0, min(180.0, float(max_lon)))
+        if min_lat > max_lat:
+            min_lat, max_lat = max_lat, min_lat
+        if min_lon > max_lon:
+            min_lon, max_lon = max_lon, min_lon
+
+        lat_step = max(0.03, (max_lat - min_lat) / 6.0)
+        lon_step = max(0.04, (max_lon - min_lon) / 6.0)
+
+        lat = min_lat + lat_step / 2.0
+        while lat < max_lat:
+            lon = min_lon + lon_step / 2.0
+            while lon < max_lon:
+                elev = _estimate_elevation(lat, lon)
+                slope = max(2.0, min(45.0, (elev / 90.0) % 38.0 + 5.0))
+                aspect = (abs(lon) * 13.0 + lat * 7.0) % 360.0
+
+                temp_c = 28.0 - elev / 180.0 + (lat - 37.0) * 1.5
+                rh_pct = 22.0 + (lon % 17.0) + elev / 220.0
+                wind_kmh = 8.0 + elev / 120.0 + (abs(lon - 52.0) * 1.2)
+                synoptic = compute_synoptic_foehn_index(temp_c, rh_pct, wind_kmh)
+                topo = compute_topographic_hazard(elev, slope, aspect)
+                ndwi = max(-0.2, min(0.6, 0.45 - elev / 4000.0 - (temp_c - 20.0) / 60.0))
+                moisture_component = (1.0 - max(0.0, ndwi)) * 18.0
+                synoptic_component = synoptic["foehn_risk_index"] / 100.0 * 28.0
+                topo_component = (topo["slope_spread_multiplier"] / 5.0) * 16.0 + topo["solar_insolation_factor"] * 12.0
+                f_eco = (moisture_component + synoptic_component + topo_component) / 74.0
+                f_eco = min(1.0, max(0.0, f_eco))
+
+                near_fire = False
+                for fp in fire_points:
+                    try:
+                        dlat = float(fp["latitude"]) - lat
+                        dlon = float(fp["longitude"]) - lon
+                        if (dlat * dlat + dlon * dlon) ** 0.5 < 0.35:
+                            near_fire = True
+                            break
+                    except Exception:
+                        continue
+                if near_fire:
+                    f_eco = min(1.0, f_eco + 0.22)
+
+                if f_eco >= float(threshold):
+                    if f_eco >= 0.75:
+                        level = "Critical"
+                    elif f_eco >= 0.55:
+                        level = "High"
+                    else:
+                        level = "Moderate"
+                    cell_area = abs(lat_step * 111.0 * (lon_step * 111.0 * __import__("math").cos(__import__("math").radians(lat))))
+                    zones.append({
+                        "id": f"{region_id}-{len(zones) + 1:02d}",
+                        "region": region_id,
+                        "lat": round(lat, 4),
+                        "lon": round(lon, 4),
+                        "f_eco": round(f_eco, 3),
+                        "risk_level": level,
+                        "area_ha": round(max(20.0, cell_area), 1),
+                        "elevation_m": round(elev, 1),
+                    })
+                lon += lon_step
+            lat += lat_step
+
+    zones.sort(key=lambda z: z["f_eco"], reverse=True)
+    zones = zones[:60]
+    critical = sum(1 for z in zones if z["risk_level"] == "Critical")
+    high = sum(1 for z in zones if z["risk_level"] == "High")
+    top5 = zones[:5]
+    mean_top5 = round(sum(z["f_eco"] for z in top5) / max(1, len(top5)), 3) if top5 else 0.0
+
+    return {
+        "status": "success",
+        "mode": mode,
+        "scanned_zones": zones,
+        "scanned_count": len(zones),
+        "critical_count": critical,
+        "high_count": high,
+        "mean_f_eco_top5": mean_top5,
+    }
+
+
+@app.get("/api/v1/belt-scan")
+async def belt_scan(
+    mode: str,
+    threshold: float = 0.34,
+    min_lat: float = 0,
+    max_lat: float = 0,
+    min_lon: float = 0,
+    max_lon: float = 0,
+):
+    if mode == "viewport" and min_lat and max_lat and min_lon and max_lon:
+        bbox = (min_lat, min_lon, max_lat, max_lon)
+    else:
+        bbox = (36.0, 48.5, 38.5, 56.0)
+    result = await run_in_threadpool(run_belt_scan, mode, threshold, bbox)
+    return result
+
+
+@app.get("/api/v1/ecophys-layers")
+async def ecophys_layers(lat: float, lon: float, elevation: float = 450.0):
+    result = await run_in_threadpool(compute_ecophys_layers, lat, lon, elevation)
+    return result
+
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import uvicorn
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
+
+
+
+@app.get("/scan")
+async def scan():
+    return {"status": "success"}
+
+
+
+
+========================================================================================
+FULL ZIP FILE: ForestPulse-3D/app/services/scan_service.py
+========================================================================================
+import math
+from typing import Any, Dict, List, Tuple
+
+from app.services.boundary_builder import REGIONS_CONFIG
+from app.services.ecophys_synoptic_service import (
+    compute_synoptic_foehn_index,
+    compute_topographic_hazard,
+)
+
+
+def _estimate_elevation(lat: float, lon: float) -> float:
+    return max(0.0, min(3500.0, 120.0 + (lat - 36.0) * 520.0 + (lon - 50.0) * 18.0))
+
+
+def run_belt_scan(mode: str, threshold: float, bbox: Tuple[float, float, float, float]) -> Dict[str, Any]:
+    if mode == "viewport":
+        try:
+            min_lat, min_lon, max_lat, max_lon = [float(x) for x in bbox]
+            target_bboxes = [(min_lat, min_lon, max_lat, max_lon)]
+        except Exception:
+            target_bboxes = [cfg["bbox"] for cfg in REGIONS_CONFIG.values()]
+    else:
+        target_bboxes = [cfg["bbox"] for cfg in REGIONS_CONFIG.values()]
+
+    from app.services.firms_service import get_firms_detections_for_bbox
+
+    fire_points: List[Dict[str, Any]] = []
+    for (min_lat, min_lon, max_lat, max_lon) in target_bboxes:
+        try:
+            fire_points.extend(get_firms_detections_for_bbox(min_lat, min_lon, max_lat, max_lon, 1))
+        except Exception:
+            continue
+
+    zones: List[Dict[str, Any]] = []
+    for (min_lat, min_lon, max_lat, max_lon) in target_bboxes:
+        min_lat = max(-90.0, min(90.0, float(min_lat)))
+        max_lat = max(-90.0, min(90.0, float(max_lat)))
+        min_lon = max(-180.0, min(180.0, float(min_lon)))
+        max_lon = max(-180.0, min(180.0, float(max_lon)))
+        if min_lat > max_lat:
+            min_lat, max_lat = max_lat, min_lat
+        if min_lon > max_lon:
+            min_lon, max_lon = max_lon, min_lon
+
+        lat_span = max_lat - min_lat
+        lon_span = max_lon - min_lon
+        lat_step = max(0.03, lat_span / 4.0)
+        lon_step = max(0.04, lon_span / 4.0)
+
+        lat = min_lat + lat_step / 2.0
+        while lat < max_lat:
+            lon = min_lon + lon_step / 2.0
+            while lon < max_lon:
+                elev = _estimate_elevation(lat, lon)
+                if elev < 50 or elev > 2500:
+                    lon += lon_step
+                    continue
+
+                slope = max(2.0, min(45.0, (elev / 90.0) % 38.0 + 5.0))
+                aspect = (abs(lon) * 13.0 + lat * 7.0) % 360.0
+                temp_c = 28.0 - elev / 180.0 + (lat - 37.0) * 1.5
+                rh_pct = 22.0 + (lon % 17.0) + elev / 220.0
+                wind_kmh = 8.0 + elev / 120.0 + (abs(lon - 52.0) * 1.2)
+
+                synoptic = compute_synoptic_foehn_index(temp_c, rh_pct, wind_kmh)
+                topo = compute_topographic_hazard(elev, slope, aspect)
+                ndwi = max(-0.2, min(0.6, 0.45 - elev / 4000.0 - (temp_c - 20.0) / 60.0))
+                moisture_component = (1.0 - max(0.0, ndwi)) * 18.0
+                synoptic_component = synoptic["foehn_risk_index"] / 100.0 * 28.0
+                topo_component = (topo["slope_spread_multiplier"] / 5.0) * 16.0 + topo["solar_insolation_factor"] * 12.0
+                f_eco = (moisture_component + synoptic_component + topo_component) / 74.0
+                f_eco = min(1.0, max(0.0, f_eco))
+
+                near_fire = False
+                for fp in fire_points:
+                    try:
+                        dlat = float(fp["latitude"]) - lat
+                        dlon = float(fp["longitude"]) - lon
+                        if (dlat * dlat + dlon * dlon) ** 0.5 < 0.35:
+                            near_fire = True
+                            break
+                    except Exception:
+                        continue
+                if near_fire:
+                    f_eco = min(1.0, f_eco + 0.22)
+
+                if f_eco >= float(threshold):
+                    level = "Critical" if f_eco >= 0.75 else "High" if f_eco >= 0.55 else "Moderate"
+                    cell_area = abs(lat_step * 111.0 * (lon_step * 111.0 * math.cos(math.radians(lat))))
+                    zones.append({
+                        "id": f"Z-{len(zones) + 1:03d}",
+                        "lat": round(lat, 4),
+                        "lon": round(lon, 4),
+                        "f_eco": round(f_eco, 3),
+                        "risk_level": level,
+                        "area_ha": round(max(20.0, cell_area), 1),
+                        "elevation_m": round(elev, 1),
+                    })
+                lon += lon_step
+            lat += lat_step
+
+    zones.sort(key=lambda z: z["f_eco"], reverse=True)
+    zones = zones[:80]
+    critical = sum(1 for z in zones if z["risk_level"] == "Critical")
+    high = sum(1 for z in zones if z["risk_level"] == "High")
+    top5 = zones[:5]
+    mean_top5 = round(sum(z["f_eco"] for z in top5) / max(1, len(top5)), 3) if top5 else 0.0
+
+    return {
+        "status": "success",
+        "mode": mode,
+        "scanned_zones": zones,
+        "scanned_count": len(zones),
+        "critical_count": critical,
+        "high_count": high,
+        "mean_f_eco_top5": mean_top5,
+    }
+
+
+
+========================================================================================
+FULL ZIP FILE: ForestPulse-3D/app/services/ecophys_synoptic_service.py
+========================================================================================
+import math
+from typing import Dict, Any
+
+
+def compute_synoptic_foehn_index(temp_c: float, rh_pct: float, wind_kmh: float, pressure_drop_hpa: float = 3.0) -> Dict[str, Any]:
+    foehn_score = 0.0
+    if temp_c > 22.0:
+        foehn_score += min(35.0, (temp_c - 20.0) * 3.5)
+    if rh_pct < 35.0:
+        foehn_score += min(40.0, (35.0 - rh_pct) * 2.0)
+    if wind_kmh > 20.0:
+        foehn_score += min(25.0, (wind_kmh - 15.0) * 1.2)
+
+    is_foehn_active = foehn_score >= 50.0 or (rh_pct < 25.0 and wind_kmh > 25.0)
+
+    return {
+        "foehn_risk_index": round(foehn_score, 1),
+        "is_foehn_active": is_foehn_active,
+        "atmospheric_dryness": "Critical" if rh_pct < 20 else ("Dry" if rh_pct < 35 else "Moderate"),
+        "synoptic_regime": "High-Pressure Foehn Breakdown" if is_foehn_active else "Standard Mesoscale",
+    }
+
+
+def compute_topographic_hazard(elevation_m: float, slope_deg: float, aspect_deg: float) -> Dict[str, Any]:
+    slope_rad = math.radians(min(60.0, max(0.0, slope_deg)))
+    slope_factor = math.exp(3.533 * (math.tan(slope_rad) ** 1.2)) if slope_deg > 5.0 else 1.0
+    slope_factor = round(min(5.0, slope_factor), 2)
+
+    aspect_diff = abs(aspect_deg - 180.0)
+    solar_exposure = round(max(0.2, (180.0 - aspect_diff) / 180.0), 2)
+    chimney_effect = "Severe" if slope_deg > 30 else ("Moderate" if slope_deg > 18 else "Low")
+
+    return {
+        "elevation_m": round(elevation_m, 1),
+        "slope_degrees": round(slope_deg, 1),
+        "aspect_degrees": round(aspect_deg, 1),
+        "slope_spread_multiplier": slope_factor,
+        "solar_insolation_factor": solar_exposure,
+        "chimney_effect_hazard": chimney_effect,
+    }
+
+
+def compute_ecophys_layers(lat: float, lon: float, elevation: float = 450.0) -> Dict[str, Any]:
+    ndvi = 0.81
+    ndwi = 0.32
+    evi = 0.58
+    vhi = 64.0
+    lst_c = 21.4
+    frp_mw = 0.0
+    temp_c = 24.5
+    rh_pct = 42.0
+    wind_kmh = 16.5
+
+    synoptic = compute_synoptic_foehn_index(temp_c, rh_pct, wind_kmh)
+    topography = compute_topographic_hazard(elevation, slope_deg=22.5, aspect_deg=175.0)
+
+    fhi = (
+        (1.0 - (rh_pct / 100.0)) * 25.0 +
+        (synoptic["foehn_risk_index"] / 100.0) * 25.0 +
+        (min(40.0, temp_c) / 40.0) * 20.0 +
+        (topography["slope_spread_multiplier"] / 5.0) * 15.0 +
+        (1.0 - max(0.0, ndwi)) * 15.0
+    )
+
+    return {
+        "status": "success",
+        "coordinates": {"lat": lat, "lon": lon},
+        "composite_fhi": round(fhi, 1),
+        "hazard_tier": "Extreme" if fhi > 75 else ("High" if fhi > 55 else "Moderate"),
+        "layer_1_moisture": {
+            "ndvi": ndvi,
+            "ndwi": ndwi,
+            "evi": evi,
+            "vhi": vhi,
+            "fuel_moisture_state": "Adequate" if ndwi > 0.25 else "Deficit",
+        },
+        "layer_2_thermal": {
+            "lst_celsius": lst_c,
+            "frp_mw": frp_mw,
+        },
+        "layer_3_synoptic": synoptic,
+        "layer_4_topography": topography,
+    }
+
+
+
+========================================================================================
+FULL ZIP FILE: ForestPulse-3D/app/static/js/map_view.js
+========================================================================================
+// app/static/js/map_view.js
+let pulseMap = null;
+let footprintLayerGroup = null;
+let boundaryLayerGroup = null;
+let fireLayerGroup = null;
+let cachedBoundariesGeoJSON = null;
+let vcpChartInstance = null;
+
+async function initMap() {
+    try {
+        pulseMap = L.map('map', {
+            zoomControl: true,
+            attributionControl: true
+        }).setView([36.75, 54.38], 11);
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri, Maxar | Canopy Boundary: ESA WorldCover 10m v200',
+            maxZoom: 18
+        }).addTo(pulseMap);
+
+        boundaryLayerGroup = L.layerGroup().addTo(pulseMap);
+        footprintLayerGroup = L.layerGroup().addTo(pulseMap);
+        fireLayerGroup = L.layerGroup().addTo(pulseMap);
+        window.pulseMap = pulseMap;
+
+        pulseMap.on('click', function(e) {
+            if (typeof window.handleTransectClick === 'function') {
+                window.handleTransectClick(e);
+            }
+        });
+
+        await fetchVerifiedBoundaries();
+
+        const select = document.getElementById('hotspot-select');
+        const initialSpot = select ? select.value : 'shastkolate';
+        await loadHotspotData(initialSpot);
+    } catch (err) {
+        console.error("Map init error:", err);
+    }
+}
+
+async function fetchVerifiedBoundaries() {
+    try {
+        const res = await fetch('/api/regions/boundaries');
+        if (!res.ok) return null;
+        cachedBoundariesGeoJSON = await res.json();
+        return cachedBoundariesGeoJSON;
+    } catch (err) {
+        console.error("Boundaries fetch error:", err);
+        return null;
+    }
+}
+
+function renderRegionBoundary(hotspotId) {
+    if (!pulseMap || !boundaryLayerGroup || !cachedBoundariesGeoJSON) return null;
+    boundaryLayerGroup.clearLayers();
+
+    const features = cachedBoundariesGeoJSON.features || [];
+    const match = features.find(f => {
+        const p = f.properties || {};
+        return f.id === hotspotId || p.region_id === hotspotId || p.id === hotspotId;
+    });
+
+    if (!match) return null;
+
+    const layer = L.geoJSON(match, {
+        style: {
+            color: '#10b981',
+            weight: 2.2,
+            opacity: 0.95,
+            fillColor: '#10b981',
+            fillOpacity: 0.18
+        }
+    });
+
+    const props = match.properties || {};
+    const isEn = (window.currentLang === 'en');
+    const title = isEn ? (props.name_en || hotspotId) : (props.name_fa || hotspotId);
+    layer.bindTooltip(
+        `<div style="font-family: inherit; font-size: 11px;">
+            <b>${title}</b><br/>
+            <span>Source: ${props.source || 'ESA WorldCover 10m'}</span>
+        </div>`,
+        { sticky: true }
+    );
+
+    boundaryLayerGroup.addLayer(layer);
+    const bounds = layer.getBounds();
+    if (bounds && bounds.isValid()) {
+        pulseMap.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
+    }
+    return match;
+}
+
+async function loadHotspotData(hotspotId) {
+    try {
+        if (!cachedBoundariesGeoJSON) {
+            await fetchVerifiedBoundaries();
+        }
+        const matchedFeature = renderRegionBoundary(hotspotId);
+
+        if (matchedFeature && matchedFeature.properties) {
+            const p = matchedFeature.properties;
+            const isEn = (window.currentLang === 'en');
+            const sub = document.getElementById('header-subtitle');
+            if (sub) {
+                sub.innerText = isEn
+                    ? `${p.name_en || hotspotId} — Verified ESA WorldCover 10m Canopy Boundary`
+                    : `${p.name_fa || hotspotId} — مرز واقعی تاج‌پوشش ماهواره‌ای (ESA WorldCover 10m)`;
+            }
+        }
+
+        // Load live NASA FIRMS active fire detections for this verified forest polygon
+        await loadFireDetections(hotspotId);
+
+        // Try loading verified metrics & footprints if available
+        const mRes = await fetch(`/api/regions/${hotspotId}/metrics`);
+        if (mRes.ok) {
+            const data = await mRes.json();
+            updateSidebarMetrics(data);
+            if (data.vertical_profile) {
+                renderVerticalProfileChart(data.vertical_profile);
+            }
+        }
+
+        await loadFootprints(hotspotId);
+    } catch (err) {
+        console.error("Hotspot load error:", err);
+    }
+}
+
+async function loadFireDetections(hotspotId) {
+    try {
+        if (!fireLayerGroup) return;
+        fireLayerGroup.clearLayers();
+
+        const res = await fetch(`/api/regions/${hotspotId}/fire-detections?days=7`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const detections = data.detections || [];
+
+        detections.forEach(d => {
+            const m = L.circleMarker([d.latitude, d.longitude], {
+                radius: 7,
+                fillColor: '#ef4444',
+                color: '#fde047',
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.9
+            });
+            m.bindTooltip(`
+                <div style="font-family: inherit; font-size: 11px; text-align: left;">
+                    <b>🔥 NASA FIRMS Active Fire</b><br/>
+                    <b>Date:</b> ${d.acq_date} ${d.acq_time || ''}<br/>
+                    <b>FRP:</b> ${d.frp ?? 'N/A'} MW<br/>
+                    <b>Sensor:</b> ${d.instrument || d.source || 'VIIRS'}
+                </div>
+            `, { direction: 'top', sticky: true });
+            fireLayerGroup.addLayer(m);
+        });
+    } catch (err) {
+        console.error("Fire detections load error:", err);
+    }
+}
+
+async function loadFootprints(hotspotId) {
+    try {
+        if (!footprintLayerGroup) return;
+        footprintLayerGroup.clearLayers();
+
+        const res = await fetch(`/api/regions/${hotspotId}/lidar-footprints`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const fps = data.footprints || [];
+
+        fps.forEach(fp => {
+            let color = '#10b981';
+            if (fp.rh100 < 20) color = '#f43f5e';
+            else if (fp.rh100 < 30) color = '#f59e0b';
+
+            const m = L.circleMarker([fp.lat, fp.lon], {
+                radius: 5,
+                fillColor: color,
+                color: '#ffffff',
+                weight: 1,
+                opacity: 0.9,
+                fillOpacity: 0.8
+            });
+
+            m.bindTooltip(`
+                <div style="font-family: inherit; font-size: 11px; text-align: left;">
+                    <b>ID:</b> ${fp.id}<br/>
+                    <b>RH100:</b> ${fp.rh100} m<br/>
+                    <b>Cover:</b> ${fp.canopy_cover}%<br/>
+                    <b>Elev:</b> ${fp.elev_dem} m
+                </div>
+            `, { direction: 'top', sticky: true });
+
+            footprintLayerGroup.addLayer(m);
+        });
+    } catch (err) {
+        console.error("Footprints load error:", err);
+    }
+}
+
+function updateSidebarMetrics(data) {
+    const isEn = (window.currentLang === 'en');
+    const safeText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = text;
+    };
+    const safeHtml = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+    };
+
+    if (data.description_en || data.description_fa) {
+        safeText('header-subtitle', isEn ? data.description_en : data.description_fa);
+    }
+
+    if (data.metrics) {
+        safeHtml('val-canopy-height', `${data.metrics.mean_rh100} <span class="text-xs text-slate-400">m</span>`);
+        safeHtml('val-canopy-cover', `${data.metrics.canopy_cover_pct} <span class="text-xs text-slate-400">%</span>`);
+        safeText('val-agbd', data.metrics.agbd_mg_ha);
+        safeText('val-carbon', `${data.metrics.carbon_stock_mg_c_ha} Mg C/ha`);
+        safeText('val-co2', `${data.metrics.co2_equivalent_mg_ha} Mg CO₂/ha`);
+        safeText('val-fhd', data.metrics.fhd_index);
+    }
+
+    if (data.fire_ladder_analysis) {
+        safeText('val-understory-cover', `${data.fire_ladder_analysis.understory_cover_pct}%`);
+        safeText('val-fuel-ratio', data.fire_ladder_analysis.fuel_ladder_ratio);
+        safeText('lbl-fire-interpretation', isEn ? data.fire_ladder_analysis.interpretation_en : data.fire_ladder_analysis.interpretation_fa);
+
+        const badge = document.getElementById('badge-fire-risk');
+        if (badge) {
+            badge.innerText = isEn ? data.fire_ladder_analysis.risk_level_en : data.fire_ladder_analysis.risk_level_fa;
+            if (data.fire_ladder_analysis.risk_level_en === 'High Hazard') {
+                badge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-rose-950 text-rose-400 border border-rose-500/30";
+            } else if (data.fire_ladder_analysis.risk_level_en === 'Moderate Hazard') {
+                badge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-950 text-amber-400 border border-amber-500/30";
+            } else {
+                badge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-500/30";
+            }
+        }
+    }
+}
+
+function renderVerticalProfileChart(vcp) {
+    if (!vcp) return;
+    const canvas = document.getElementById('verticalProfileChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const isEn = (window.currentLang === 'en');
+
+    const labels = isEn 
+        ? ['0-3m (Understory)', '3-10m (Mid)', '10-20m (Sub-canopy)', '20-35m+ (Canopy)']
+        : ['۰-۳ متر (اشکوب کف)', '۳-۱۰ متر (میانی)', '۱۰-۲۰ متر (زیرتاج)', '۲۰-۳۵+ متر (تاج اصلی)'];
+
+    const values = [vcp.strata_0_3m, vcp.strata_3_10m, vcp.strata_10_20m, vcp.strata_20_35m_plus];
+
+    if (vcpChartInstance) {
+        vcpChartInstance.destroy();
+    }
+
+    vcpChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ['#f43f5e', '#06b6d4', '#10b981', '#059669'],
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(255,255,255,0.05)' },
+                    ticks: { color: '#94a3b8', font: { size: 9 } },
+                    max: 100
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { color: '#cbd5e1', font: { family: 'Vazirmatn, Inter', size: 9 } }
+                }
+            }
+        }
+    });
+}
+
+window.initMap = initMap;
+window.loadHotspotData = loadHotspotData;
+
+

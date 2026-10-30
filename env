@@ -1,0 +1,12 @@
+FIRMS_MAP_KEY=09ce0ebda88dd0747e90856d6de60539
+
+# GeoJSON Feature or FeatureCollection with WGS84 Polygon/MultiPolygon features.
+FOREST_BOUNDARY_GEOJSON=data/boundaries/hyrcanian_verified.geojson
+FOREST_BOUNDARY_VERIFIED=false
+FOREST_BOUNDARY_SOURCE=ESA WorldCover 2021 v200 (10m Satellite Tree Cover Class 10 Vectorized)
+FOREST_BOUNDARY_VERSION=2026-01-01
+
+# Optional FIRMS time window: 1 to 5 days.
+FIRMS_DAYS=1
+# Uses operational NOAA-21 and NOAA-20 NRT feeds.
+FIRMS_SOURCES=VIIRS_NOAA21_NRT,VIIRS_NOAA20_NRT
